@@ -7,6 +7,7 @@ import {
   formatRate,
   groupZeros,
   rateDecimals,
+  pinnedCalendarKeys,
 } from "./format.ts";
 
 test("rateDecimals: 5 significant digits across the range of FX rates", () => {
@@ -59,4 +60,10 @@ test("formatCryptoPrice: 2 decimals ≥ $1, 4 significant digits below", () => {
   assert.equal(formatCryptoPrice(0.000100473179895159), "0.0001005");
   assert.equal(formatCryptoPrice(0.000012345), "0.0₄1235");
   assert.equal(formatCryptoPrice(0.000000012345), "0.0₇1235");
+});
+
+test("pinnedCalendarKeys: the day before and after, across month and year ends", () => {
+  assert.deepEqual(pinnedCalendarKeys("20261220"), ["20261219", "20261220", "20261221"]);
+  assert.deepEqual(pinnedCalendarKeys("20260301"), ["20260228", "20260301", "20260302"]);
+  assert.deepEqual(pinnedCalendarKeys("20261231"), ["20261230", "20261231", "20270101"]);
 });

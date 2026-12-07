@@ -13,7 +13,11 @@ import {
   type WeatherRow,
 } from "@/components/WeatherMatrix";
 import { HOME_WINDOW_DAYS, runWeatherFetch } from "@/lib/fetchers";
-import { parseCalendarKey, todayCalendarKeys } from "@/lib/format";
+import {
+  parseCalendarKey,
+  pinnedCalendarKeys,
+  todayCalendarKeys,
+} from "@/lib/format";
 import {
   useAllWeatherChecks,
   useDeltaMode,
@@ -41,6 +45,8 @@ type HomeView = keyof typeof HOME_VIEWS;
 interface Entry {
   location: string;
   calKey: string;
+  /** A pinned date's neighbour (the day before/after): drawn muted. */
+  neighbor?: boolean;
 }
 
 const MS_DAY = 86_400_000;
@@ -129,7 +135,9 @@ function WeatherTable({
         label: (
           <Link
             href={`/weather/day?loc=${encodeURIComponent(e.location)}&date=${e.calKey}`}
-            className="flex flex-col leading-tight hover:underline"
+            className={`flex flex-col leading-tight hover:underline ${
+              e.neighbor ? "text-muted" : ""
+            }`}
           >
             <span>{md}</span>
             <span className="text-xs font-normal text-muted">{wd}</span>
@@ -179,7 +187,9 @@ export default function WeatherPage() {
         <FetchBar onFetch={runWeatherFetch} label="Fetch forecasts" />
       </div>
 
-      <div className="flex gap-1">
+      {/* Sticks to the top while scrolling so the view can be switched from
+       *  any table. -mx-4/px-4 lets its backdrop span main's side padding. */}
+      <div className="sticky top-0 z-20 -mx-4 -my-2 flex gap-1 bg-background/85 px-4 py-2 backdrop-blur">
         {(Object.keys(HOME_VIEWS) as HomeView[]).map((v) => (
           <Button
             key={v}
@@ -231,7 +241,7 @@ export default function WeatherPage() {
             <Drawer open={pinOpen} onOpenChange={setPinOpen} title="Pin a Date">
               <p className="mb-2 text-sm text-muted">
                 Pin any city + date to track it beyond the {HOME_WINDOW_DAYS}-day
-                home window.
+                home window. The day before and the day after come along with it.
               </p>
               <PinForm onPinned={() => setPinOpen(false)} />
             </Drawer>
@@ -262,9 +272,11 @@ export default function WeatherPage() {
                       </button>
                     </div>
                     <WeatherTable
-                      entries={[
-                        { location: p.location, calKey: p.forecastDate },
-                      ]}
+                      entries={pinnedCalendarKeys(p.forecastDate).map((k) => ({
+                        location: p.location,
+                        calKey: k,
+                        neighbor: k !== p.forecastDate,
+                      }))}
                       checks={checks}
                       view={view}
                     />
@@ -275,7 +287,8 @@ export default function WeatherPage() {
           </section>
 
           <p className="text-xs text-muted">
-            Columns are the days you fetched. A blank cell means no check that day.
+            Columns are the half-days (AM/PM, split at noon) you fetched. A blank
+            cell means no check in that half-day.
             Deltas compare each row against its own previous check.
           </p>
         </>

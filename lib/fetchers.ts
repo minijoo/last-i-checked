@@ -5,7 +5,7 @@
 import { displaySymbol } from "./cryptoKey";
 import { extractNumber } from "./customExtract";
 import { jitterCustom, jitterOdds, jitterValue, nowForCheck } from "./devtime";
-import { calKeyToIso, todayCalendarKeys } from "./format";
+import { calKeyToIso, pinnedCalendarKeys, todayCalendarKeys } from "./format";
 import { makeTrackKey } from "./sportsbook";
 import { chargedEventOdds } from "./sportsbookCredits";
 import { store } from "./store";
@@ -153,7 +153,8 @@ export async function runWeatherFetch(): Promise<FetchOutcome> {
     const entry =
       locs.get(p.location) ??
       { ref: { name: p.location, latLong: p.latLong }, wanted: new Set<string>() };
-    entry.wanted.add(p.forecastDate);
+    // A pin brings in the day before and the day after too.
+    for (const k of pinnedCalendarKeys(p.forecastDate)) entry.wanted.add(k);
     locs.set(p.location, entry);
   }
   if (locs.size === 0) return { added: 0, errors: [] };

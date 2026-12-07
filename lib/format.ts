@@ -243,6 +243,17 @@ export function calendarKeyFromUnixUTC(dtSeconds: number): string {
   return `${y}${m}${day}`;
 }
 
+/** A pinned date plus its neighbours: [day before, the date, day after]. */
+export function pinnedCalendarKeys(key: string): [string, string, string] {
+  const d = parseCalendarKey(key);
+  const shift = (n: number) => {
+    const x = new Date(d);
+    x.setDate(d.getDate() + n);
+    return calendarKey(x);
+  };
+  return [shift(-1), key, shift(1)];
+}
+
 export function todayCalendarKeys(count: number): string[] {
   const out: string[] = [];
   const base = new Date();

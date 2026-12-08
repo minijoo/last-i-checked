@@ -1,0 +1,80 @@
+# Builds up real history for "Try Demo Data": once a day, check the demo set
+# (scripts/demo-set.ts) and append the results to demo-data.json on the
+# `demo-data` branch. That branch holds only the data file, so main's history
+# stays clean; the first run creates it.
+
+name: Demo data
+
+on:
+  schedule:
+    # One check a day, at a different time each day over an 8-day cycle (the
+    # span the demo shows), so the history isn't stamped at the same minute
+    # every day. Times are US Eastern in winter (an hour later in summer).
+    # GitHub schedules are UTC, and the cycle day comes from the day of the
+    # month (days 1, 9, 17, 25 are cycle day 1). 8 PM and 10 PM ET are past
+    # midnight UTC, so those entries name the next day. Month ends cut the
+    # cycle short and restart it on the 1st, which doesn't matter here.
+    # Minute :11 rather than :00, since GitHub delays top-of-the-hour runs
+    # the most.
+    - cron: "11 13 1-31/8 * *" # cycle day 1,  8:11 AM ET
+    - cron: "11 23 2-31/8 * *" # cycle day 2,  6:11 PM ET
+    - cron: "11 15 3-31/8 * *" # cycle day 3, 10:11 AM ET
+    - cron: "11 22 4-31/8 * *" # cycle day 4,  5:11 PM ET
+    - cron: "11 16 5-31/8 * *" # cycle day 5, 11:11 AM ET
+    - cron: "11 1 7-31/8 * *" #  cycle day 6,  8:11 PM ET (01:11 UTC, next day)
+    - cron: "11 14 7-31/8 * *" # cycle day 7,  9:11 AM ET
+    - cron: "11 3 9-31/8 * *" #  cycle day 8, 10:11 PM ET (03:11 UTC, next day)
+  workflow_dispatch: # "Run workflow" button, for a manual check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check out the demo-data branch
+        run: |
+          if git fetch --depth=1 origin demo-data; then
+            git worktree add --detach demo-data FETCH_HEAD
+          else
+            git worktree add --orphan -b demo-data demo-data
+          fi
+
+      - name: Collect checks
+        env:
+          OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          KR_API_KEY: ${{ secrets.KR_API_KEY }}
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+        run: npm run demo:collect -- demo-data/demo-data.json
+
+      - name: Commit and push
+        working-directory: demo-data
+        run: |
+          git add demo-data.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Demo data: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:refs/heads/demo-data

@@ -6,7 +6,7 @@
 
 import { useLiveQuery } from "dexie-react-hooks";
 import { getOddsAccess } from "./sportsbookCredits";
-import { store } from "./store";
+import { DEMO_KEY, type DemoManifest, store } from "./store";
 
 export function useTrackedStocks() {
   return useLiveQuery(() => store.getTrackedStocks());
@@ -121,4 +121,25 @@ export function useSportsbookChecks(trackKey: string) {
  *  writes (Dexie observes the `.get()` reads inside getOddsAccess). */
 export function useSportsbookAccess() {
   return useLiveQuery(() => getOddsAccess());
+}
+
+/** For "Try Demo Data": `empty` when nothing is tracked anywhere and no home
+ *  location is set (when the demo is offered); `demo` while it's loaded. */
+export function useDemoState() {
+  return useLiveQuery(async () => {
+    const [stocks, currencies, forecasts, customs, sportsbook, home, demo] =
+      await Promise.all([
+        store.getTrackedStocks(),
+        store.getTrackedCurrencies(),
+        store.getTrackedForecasts(),
+        store.getTrackedCustoms(),
+        store.getTrackedSportsbook(),
+        store.getHomeLocation(),
+        store.getSetting<DemoManifest>(DEMO_KEY),
+      ]);
+    const empty =
+      stocks.length + currencies.length + forecasts.length + customs.length +
+        sportsbook.length === 0 && !home;
+    return { empty, demo: demo ?? null };
+  });
 }

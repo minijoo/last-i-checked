@@ -27,6 +27,17 @@ import type {
 
 export const HOME_LOCATION_KEY = "homeLocation";
 
+/** Setting holding a {@link DemoManifest} while demo data is loaded. */
+export const DEMO_KEY = "demoData";
+
+/** What "Try Demo Data" added, so "Clear demo data" can remove exactly that. */
+export interface DemoManifest {
+  loadedAt: number; // epoch ms
+  stocks: string[]; // TrackedStock.symbol
+  pairs: string[]; // TrackedCurrency.pair
+  locations: string[]; // WeatherCheck.location (and the home location, if it's one)
+}
+
 // Dexie key sentinels for open-ended compound-index range bounds.
 const MIN_KEY = Dexie.minKey;
 const MAX_KEY = Dexie.maxKey;
@@ -126,6 +137,13 @@ export interface Store {
   // --- backup ---
   exportAll(): Promise<BackupBlob>;
   importAll(blob: BackupBlob, mode: "replace" | "merge"): Promise<void>;
+
+  // --- demo data ---
+  /** Merges a demo blob in and records what it added (see DemoManifest). */
+  loadDemo(blob: BackupBlob): Promise<void>;
+  /** Removes the demo's items and all their checks — including checks fetched
+   *  for them after loading — and the home location if it's still the demo's. */
+  clearDemo(): Promise<void>;
 }
 
 /** Manual order first (`order` ascending); rows never reordered keep their
@@ -390,6 +408,49 @@ class LocalStore implements Store {
 
   async setSetting(key: string, value: unknown): Promise<void> {
     await getDb().settings.put({ key, value });
+  }
+
+  async loadDemo(blob: BackupBlob): Promise<void> {
+    const manifest: DemoManifest = {
+      loadedAt: Date.now(),
+      stocks: (blob.trackedStocks ?? []).map((t) => t.symbol),
+      pairs: (blob.trackedCurrencies ?? []).map((t) => t.pair),
+      locations: [...new Set((blob.weatherChecks ?? []).map((c) => c.location))],
+    };
+    await this.importAll(blob, "merge");
+    await this.setSetting(DEMO_KEY, manifest);
+  }
+
+  async clearDemo(): Promise<void> {
+    const db = getDb();
+    const m = await this.getSetting<DemoManifest>(DEMO_KEY);
+    if (!m) return;
+    const locations = new Set(m.locations);
+    await db.transaction(
+      "rw",
+      [
+        db.stockChecks,
+        db.trackedStocks,
+        db.currencyChecks,
+        db.trackedCurrencies,
+        db.weatherChecks,
+        db.trackedForecasts,
+        db.settings,
+      ],
+      async () => {
+        await db.stockChecks.where("symbol").anyOf(m.stocks).delete();
+        await db.trackedStocks.bulkDelete(m.stocks);
+        await db.currencyChecks.where("pair").anyOf(m.pairs).delete();
+        await db.trackedCurrencies.bulkDelete(m.pairs);
+        await db.weatherChecks.filter((c) => locations.has(c.location)).delete();
+        await db.trackedForecasts.filter((t) => locations.has(t.location)).delete();
+        const home = (await db.settings.get(HOME_LOCATION_KEY))?.value as
+          | LocationRef
+          | undefined;
+        if (home && locations.has(home.name)) await db.settings.delete(HOME_LOCATION_KEY);
+        await db.settings.delete(DEMO_KEY);
+      },
+    );
   }
 
   async exportAll(): Promise<BackupBlob> {

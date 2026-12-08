@@ -37,7 +37,7 @@ export function CustomCheckCard({ tracked }: { tracked: TrackedCustom }) {
           </p>
         </div>
         <div className="flex shrink-0 items-start gap-3">
-          <FetchBar onFetch={() => runCustomFetch(tracked)} label="Fetch" />
+          <FetchBar onFetch={() => runCustomFetch(tracked)} />
           <button
             onClick={() => store.removeTrackedCustom(tracked.name)}
             className="text-xs text-muted hover:text-down"

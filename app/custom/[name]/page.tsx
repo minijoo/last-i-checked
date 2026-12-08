@@ -4,7 +4,7 @@ import Link from "next/link";
 import { use, useMemo } from "react";
 import { PlottedChecks } from "@/components/PlottedChecks";
 import { CustomColumns } from "@/components/CustomColumns";
-import { FetchBar } from "@/components/FetchBar";
+import { ActionBar } from "@/components/ActionBar";
 import { Card, SectionTitle } from "@/components/ui";
 import { toCustomColumns } from "@/lib/customColumns";
 import { runCustomFetch } from "@/lib/fetchers";
@@ -69,11 +69,10 @@ export default function CustomDetailPage({
               </p>
             )}
           </div>
-          {trackedItem && (
-            <FetchBar onFetch={() => runCustomFetch(trackedItem)} label="Fetch" />
-          )}
         </div>
       </div>
+
+      {trackedItem && <ActionBar onFetch={() => runCustomFetch(trackedItem)} />}
 
       {checks === undefined ? (
         <p className="text-sm text-muted">Loading…</p>

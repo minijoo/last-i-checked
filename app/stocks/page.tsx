@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { AddSymbolForm } from "@/components/AddSymbolForm";
 import { NumMatrix, type NumRow } from "@/components/CheckMatrix";
-import { FetchBar } from "@/components/FetchBar";
+import { ActionBar } from "@/components/ActionBar";
 import { MatrixFrame } from "@/components/MatrixFrame";
 import { Card } from "@/components/ui";
 import { toColumns } from "@/lib/buckets";
@@ -109,8 +109,9 @@ export default function StocksPage() {
             How each price has moved since the last half-day you checked.
           </p>
         </div>
-        <FetchBar onFetch={runStockFetch} label="Fetch prices" />
       </div>
+
+      <ActionBar onFetch={runStockFetch} />
 
       <AddSymbolForm />
 
@@ -120,7 +121,7 @@ export default function StocksPage() {
         <Card>
           <p className="text-sm text-muted">
             No symbols tracked yet. Add a ticker above, then hit{" "}
-            <span className="text-foreground">Fetch prices</span>.
+            <span className="text-foreground">Fetch Now</span>.
           </p>
         </Card>
       ) : (

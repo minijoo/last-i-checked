@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Drawer } from "@/components/Drawer";
-import { FetchBar } from "@/components/FetchBar";
+import { ActionBar } from "@/components/ActionBar";
 import { LocationSearch } from "@/components/LocationSearch";
 import { MatrixFrame } from "@/components/MatrixFrame";
 import { Button, Card, SectionTitle } from "@/components/ui";
@@ -184,22 +184,22 @@ export default function WeatherPage() {
             How the forecast has shifted since you last checked.
           </p>
         </div>
-        <FetchBar onFetch={runWeatherFetch} label="Fetch forecasts" />
       </div>
 
-      {/* Sticks to the top while scrolling so the view can be switched from
-       *  any table. -mx-4/px-4 lets its backdrop span main's side padding. */}
-      <div className="sticky top-0 z-20 -mx-4 -my-2 flex gap-1 bg-background/85 px-4 py-2 backdrop-blur">
-        {(Object.keys(HOME_VIEWS) as HomeView[]).map((v) => (
-          <Button
-            key={v}
-            variant={view === v ? "solid" : "outline"}
-            onClick={() => setView(v)}
-          >
-            {HOME_VIEWS[v]}
-          </Button>
-        ))}
-      </div>
+      {/* Sticky: Fetch Now, then the view toggle, reachable from any table. */}
+      <ActionBar onFetch={runWeatherFetch}>
+        <div className="flex gap-1">
+          {(Object.keys(HOME_VIEWS) as HomeView[]).map((v) => (
+            <Button
+              key={v}
+              variant={view === v ? "solid" : "outline"}
+              onClick={() => setView(v)}
+            >
+              {HOME_VIEWS[v]}
+            </Button>
+          ))}
+        </div>
+      </ActionBar>
 
       {loading ? (
         <p className="text-sm text-muted">Loading…</p>

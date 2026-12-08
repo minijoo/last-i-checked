@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { DualAxisGraph, DualCheckGraph } from "@/components/CheckGraph";
 import { DeltaColumns } from "@/components/DeltaColumns";
-import { FetchBar } from "@/components/FetchBar";
+import { ActionBar } from "@/components/ActionBar";
 import { Card, SectionTitle } from "@/components/ui";
 import { runWeatherFetch } from "@/lib/fetchers";
 import { fToC, formatStamp, parseCalendarKey } from "@/lib/format";
@@ -73,9 +73,10 @@ function DayView() {
               {estimated && " · estimated (day summary)"}
             </p>
           </div>
-          <FetchBar onFetch={runWeatherFetch} label="Fetch forecasts" />
         </div>
       </div>
+
+      <ActionBar onFetch={runWeatherFetch} />
 
       {checks === undefined ? (
         <p className="text-sm text-muted">Loading…</p>

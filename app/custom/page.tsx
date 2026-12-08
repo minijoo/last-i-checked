@@ -75,7 +75,6 @@ export default function CustomPage() {
           </span>
           <FetchBar
             onFetch={() => runCustomFetch(t)}
-            label="Fetch"
             onResult={(note) => setFetchNote({ ...note, name: t.name })}
           />
         </div>

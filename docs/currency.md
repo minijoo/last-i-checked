@@ -130,7 +130,7 @@ Sportsbook · Custom. Home still redirects to `/stocks`.
 
 ### `/currency` — list page
 
-Same layout as `/stocks`: title + blurb, **Fetch rates** button (`FetchBar` →
+Same layout as `/stocks`: title + blurb, **Fetch Now** button (`FetchBar` →
 `runCurrencyFetch`), add form, then one `Card` with the matrix (`MatrixFrame
 page="currency"`, `NumMatrix`), empty state, and the footnote about blank cells and
 the `%` toggle.

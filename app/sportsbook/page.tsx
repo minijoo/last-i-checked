@@ -192,10 +192,10 @@ export default function SportsbookPage() {
                     section no longer fetches.
                   </p>
                 ) : (
-                  <FetchBar
-                    onFetch={() => runSportsbookFetch(sec.rows)}
-                    label="Fetch odds (1 credit)"
-                  />
+                  <div className="flex items-baseline gap-2">
+                    <FetchBar onFetch={() => runSportsbookFetch(sec.rows)} />
+                    <span className="text-xs text-muted">1 credit</span>
+                  </div>
                 )}
               </Card>
             </section>

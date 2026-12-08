@@ -4,7 +4,7 @@ import Link from "next/link";
 import { use, useMemo } from "react";
 import { PlottedChecks } from "@/components/PlottedChecks";
 import { DeltaColumns } from "@/components/DeltaColumns";
-import { FetchBar } from "@/components/FetchBar";
+import { ActionBar } from "@/components/ActionBar";
 import { Card, SectionTitle } from "@/components/ui";
 import { toColumns } from "@/lib/buckets";
 import { runStockFetch } from "@/lib/fetchers";
@@ -57,9 +57,10 @@ export default function StockDetailPage({
               </p>
             )}
           </div>
-          <FetchBar onFetch={runStockFetch} label="Fetch prices" />
         </div>
       </div>
+
+      <ActionBar onFetch={runStockFetch} />
 
       {checks === undefined ? (
         <p className="text-sm text-muted">Loading…</p>

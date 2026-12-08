@@ -5,7 +5,7 @@ import { use, useMemo } from "react";
 import { LuArrowRight } from "react-icons/lu";
 import { PlottedChecks } from "@/components/PlottedChecks";
 import { DeltaColumns } from "@/components/DeltaColumns";
-import { FetchBar } from "@/components/FetchBar";
+import { ActionBar } from "@/components/ActionBar";
 import { Card, SectionTitle } from "@/components/ui";
 import { toColumns } from "@/lib/buckets";
 import { useCurrencyList } from "@/lib/currencyList";
@@ -61,9 +61,10 @@ export default function CurrencyDetailPage({
                 ` · 1 ${base} = ${formatRate(latest.rate)} ${target} · as of ${formatStamp(latest.checkedAt)}`}
             </p>
           </div>
-          <FetchBar onFetch={runCurrencyFetch} label="Fetch rates" />
         </div>
       </div>
+
+      <ActionBar onFetch={runCurrencyFetch} />
 
       {checks === undefined ? (
         <p className="text-sm text-muted">Loading…</p>

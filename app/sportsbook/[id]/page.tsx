@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { use, useMemo, useState } from "react";
 import { CheckGraph, DualAxisGraph } from "@/components/CheckGraph";
-import { FetchBar } from "@/components/FetchBar";
+import { ActionBar } from "@/components/ActionBar";
 import { SportsbookColumns } from "@/components/SportsbookColumns";
 import { Card, SectionTitle } from "@/components/ui";
 import { runSportsbookFetch } from "@/lib/fetchers";
@@ -123,18 +123,16 @@ export default function SportsbookDetailPage({
                     : `Starts ${formatStamp(item.commenceTime)}`}
                 </p>
               </div>
-              {!closed && (
-                <FetchBar
-                  onFetch={() => runSportsbookFetch([item])}
-                  label="Fetch odds (1 credit)"
-                />
-              )}
             </div>
           </>
         ) : (
           <p className="mt-4 text-sm text-muted">Loading…</p>
         )}
       </div>
+
+      {item && !closed && (
+        <ActionBar onFetch={() => runSportsbookFetch([item])} hint="1 credit" />
+      )}
 
       {item && checks !== undefined && (
         <>

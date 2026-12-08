@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { LuArrowRight } from "react-icons/lu";
 import { AddCurrencyForm } from "@/components/AddCurrencyForm";
 import { NumMatrix, type NumRow } from "@/components/CheckMatrix";
-import { FetchBar } from "@/components/FetchBar";
+import { ActionBar } from "@/components/ActionBar";
 import { MatrixFrame } from "@/components/MatrixFrame";
 import { Card } from "@/components/ui";
 import { toColumns } from "@/lib/buckets";
@@ -69,8 +69,9 @@ export default function CurrencyPage() {
             How each exchange rate has moved since the last day you checked.
           </p>
         </div>
-        <FetchBar onFetch={runCurrencyFetch} label="Fetch rates" />
       </div>
+
+      <ActionBar onFetch={runCurrencyFetch} />
 
       <AddCurrencyForm />
 
@@ -80,7 +81,7 @@ export default function CurrencyPage() {
         <Card>
           <p className="text-sm text-muted">
             No pairs tracked yet. Pick a base and a target above, then hit{" "}
-            <span className="text-foreground">Fetch rates</span>.
+            <span className="text-foreground">Fetch Now</span>.
           </p>
         </Card>
       ) : (

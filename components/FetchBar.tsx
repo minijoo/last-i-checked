@@ -17,7 +17,7 @@ export interface FetchNote {
  */
 export function FetchBar({
   onFetch,
-  label = "Fetch now",
+  label = "Fetch Now",
   onResult,
 }: {
   onFetch: () => Promise<FetchOutcome>;

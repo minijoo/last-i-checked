@@ -1,7 +1,7 @@
 {
  "app": "last-i-checked",
  "version": 1,
- "exportedAt": 1796698381374,
+ "exportedAt": 1796833630074,
  "stockChecks": [
   {
    "checkedAt": 1796698381374,
@@ -44,6 +44,48 @@
    "symbol": "005930",
    "market": "kr",
    "price": 185500
+  },
+  {
+   "checkedAt": 1796833630074,
+   "symbol": "AAPL",
+   "market": "us",
+   "price": 352.225
+  },
+  {
+   "checkedAt": 1796833630074,
+   "symbol": "NVDA",
+   "market": "us",
+   "price": 133.215
+  },
+  {
+   "checkedAt": 1796833630074,
+   "symbol": "TSLA",
+   "market": "us",
+   "price": 357.52
+  },
+  {
+   "checkedAt": 1796833630074,
+   "symbol": "BTC-1",
+   "market": "crypto",
+   "price": 50711.779846382975
+  },
+  {
+   "checkedAt": 1796833630074,
+   "symbol": "ETH-1027",
+   "market": "crypto",
+   "price": 1512.0357645991548
+  },
+  {
+   "checkedAt": 1796833630074,
+   "symbol": "7203",
+   "market": "jp",
+   "price": 3368
+  },
+  {
+   "checkedAt": 1796833630074,
+   "symbol": "005930",
+   "market": "kr",
+   "price": 187000
   }
  ],
  "weatherChecks": [
@@ -196,6 +238,156 @@
    "rainAmt": 8.88,
    "windSpeed": 20.83,
    "source": "forecast"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "dateStr": "20261209",
+   "location": "New York, New York, US",
+   "latLong": [
+    40.7128,
+    -74.006
+   ],
+   "tempDay": 47.77,
+   "tempNight": 44.17,
+   "tempUnit": "F",
+   "rainAmt": 0,
+   "windSpeed": 10.25,
+   "source": "forecast"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "dateStr": "20261210",
+   "location": "New York, New York, US",
+   "latLong": [
+    40.7128,
+    -74.006
+   ],
+   "tempDay": 49.71,
+   "tempNight": 45.68,
+   "tempUnit": "F",
+   "rainAmt": 0.25,
+   "windSpeed": 6.17,
+   "source": "forecast"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "dateStr": "20261211",
+   "location": "New York, New York, US",
+   "latLong": [
+    40.7128,
+    -74.006
+   ],
+   "tempDay": 44.65,
+   "tempNight": 46.9,
+   "tempUnit": "F",
+   "rainAmt": 3.49,
+   "windSpeed": 14.23,
+   "source": "forecast"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "dateStr": "20261212",
+   "location": "New York, New York, US",
+   "latLong": [
+    40.7128,
+    -74.006
+   ],
+   "tempDay": 44.29,
+   "tempNight": 42.03,
+   "tempUnit": "F",
+   "rainAmt": 0,
+   "windSpeed": 15.14,
+   "source": "forecast"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "dateStr": "20261213",
+   "location": "New York, New York, US",
+   "latLong": [
+    40.7128,
+    -74.006
+   ],
+   "tempDay": 45.9,
+   "tempNight": 40.19,
+   "tempUnit": "F",
+   "rainAmt": 0,
+   "windSpeed": 9.78,
+   "source": "forecast"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "dateStr": "20261214",
+   "location": "New York, New York, US",
+   "latLong": [
+    40.7128,
+    -74.006
+   ],
+   "tempDay": 56.57,
+   "tempNight": 47.89,
+   "tempUnit": "F",
+   "rainAmt": 5.16,
+   "windSpeed": 21.45,
+   "source": "forecast"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "dateStr": "20261215",
+   "location": "New York, New York, US",
+   "latLong": [
+    40.7128,
+    -74.006
+   ],
+   "tempDay": 53.94,
+   "tempNight": 56.57,
+   "tempUnit": "F",
+   "rainAmt": 28.84,
+   "windSpeed": 26.96,
+   "source": "forecast"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "dateStr": "20261216",
+   "location": "New York, New York, US",
+   "latLong": [
+    40.7128,
+    -74.006
+   ],
+   "tempDay": 41.76,
+   "tempNight": 41.68,
+   "tempUnit": "F",
+   "rainAmt": 0,
+   "windSpeed": 18.52,
+   "source": "forecast"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "dateStr": "20261217",
+   "location": "New York, New York, US",
+   "latLong": [
+    40.7128,
+    -74.006
+   ],
+   "tempDay": 41.76,
+   "tempNight": 36.99,
+   "tempUnit": "F",
+   "rainAmt": 1.78,
+   "windSpeed": 17.09,
+   "source": "forecast"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "dateStr": "20261218",
+   "location": "New York, New York, US",
+   "latLong": [
+    40.7128,
+    -74.006
+   ],
+   "tempDay": 46.72,
+   "tempNight": 45.28,
+   "tempUnit": "F",
+   "rainAmt": 0.5,
+   "windSpeed": 8.77,
+   "source": "forecast"
   }
  ],
  "trackedStocks": [
@@ -303,6 +495,30 @@
    "target": "GBP",
    "rate": 0.8367,
    "rateDate": "2026-12-07"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "pair": "USD/EUR",
+   "base": "USD",
+   "target": "EUR",
+   "rate": 0.91912,
+   "rateDate": "2026-12-09"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "pair": "USD/JPY",
+   "base": "USD",
+   "target": "JPY",
+   "rate": 161.19,
+   "rateDate": "2026-12-09"
+  },
+  {
+   "checkedAt": 1796833630074,
+   "pair": "EUR/GBP",
+   "base": "EUR",
+   "target": "GBP",
+   "rate": 0.8339,
+   "rateDate": "2026-12-09"
   }
  ]
 }

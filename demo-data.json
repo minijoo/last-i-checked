@@ -1,7 +1,7 @@
 {
  "app": "last-i-checked",
  "version": 1,
- "exportedAt": 1797154633598,
+ "exportedAt": 1797229507278,
  "stockChecks": [
   {
    "checkedAt": 1796698381374,
@@ -254,6 +254,42 @@
    "symbol": "005930",
    "market": "kr",
    "price": 186900
+  },
+  {
+   "checkedAt": 1797229507278,
+   "symbol": "7203",
+   "market": "jp",
+   "price": 3433
+  },
+  {
+   "checkedAt": 1797229507278,
+   "symbol": "AAPL",
+   "market": "us",
+   "price": 339.27
+  },
+  {
+   "checkedAt": 1797229507278,
+   "symbol": "NVDA",
+   "market": "us",
+   "price": 127.97
+  },
+  {
+   "checkedAt": 1797229507278,
+   "symbol": "TSLA",
+   "market": "us",
+   "price": 349.1
+  },
+  {
+   "checkedAt": 1797229507278,
+   "symbol": "BTC-1",
+   "market": "crypto",
+   "price": 47476.39304210043
+  },
+  {
+   "checkedAt": 1797229507278,
+   "symbol": "ETH-1027",
+   "market": "crypto",
+   "price": 1483.7926527708157
   }
  ],
  "weatherChecks": [
@@ -1228,6 +1264,30 @@
   },
   {
    "checkedAt": 1797154633598,
+   "pair": "EUR/GBP",
+   "base": "EUR",
+   "target": "GBP",
+   "rate": 0.83505,
+   "rateDate": "2026-12-11"
+  },
+  {
+   "checkedAt": 1797229507278,
+   "pair": "USD/EUR",
+   "base": "USD",
+   "target": "EUR",
+   "rate": 0.92421,
+   "rateDate": "2026-12-11"
+  },
+  {
+   "checkedAt": 1797229507278,
+   "pair": "USD/JPY",
+   "base": "USD",
+   "target": "JPY",
+   "rate": 161.2,
+   "rateDate": "2026-12-11"
+  },
+  {
+   "checkedAt": 1797229507278,
    "pair": "EUR/GBP",
    "base": "EUR",
    "target": "GBP",
